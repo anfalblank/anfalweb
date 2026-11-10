@@ -15,8 +15,9 @@ export default async function LinksPage() {
   const socialDynamic = await getSocialLinksAction();
   const settings = await getSiteSettingsAction();
   
-  const linksToUse = socialDynamic && socialDynamic.length > 0 ? socialDynamic : defaultSocialLinks;
-  const name = settings?.heroName || "Anfal Hidayat";
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const linksToUse: any[] = socialDynamic && socialDynamic.length > 0 ? socialDynamic : defaultSocialLinks;
+  const name = settings?.heroTitle || "Anfal Hidayat";
   const bio = "Welcome! I'm an Engineer bridging physical systems with modern web technologies. Follow my updates or dive deeper into my professional background.";
 
   return (
@@ -30,7 +31,7 @@ export default async function LinksPage() {
         <div className="relative w-28 h-28 mb-6 rounded-full p-1 bg-gradient-to-tr from-gray-500 to-white">
           <div className="w-full h-full bg-zinc-950 rounded-full overflow-hidden border-2 border-zinc-950 relative">
             <Image 
-              src="/foto-saya-1.png" 
+              src="/foto-sayo-1.png" 
               alt={name}
               fill
               className="object-cover"
@@ -67,34 +68,30 @@ export default async function LinksPage() {
 
         {/* Social Links */}
         <div className="w-full flex flex-col gap-3">
-          {linksToUse.map((link) => {
-            const officialMatch = defaultSocialLinks.find(
-              (l) => l.name.toLowerCase() === link.name.toLowerCase()
-            );
-            const svgPath = officialMatch?.svg;
-            let IconComponent = LucideIcons[link.icon as keyof typeof LucideIcons] as any;
-            if (!svgPath && !IconComponent) IconComponent = LucideIcons.Link;
+          {linksToUse.map((link: any) => {
+            // Normalize link data (DB has platform/url/iconName, default has name/href/icon)
+            const linkName = link.name || link.platform;
+            const linkUrl = link.href || link.url;
+            const linkIcon = link.icon;
 
             return (
               <a
-                key={link.id || link.name}
-                href={link.href}
+                key={link.id || linkName}
+                href={linkUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="w-full flex items-center gap-4 glass-card rounded-2xl p-4 border border-white/5 hover:bg-white/5 hover:border-white/20 transition-all duration-300 group"
               >
                 <div className="w-10 h-10 shrink-0 rounded-xl bg-white/5 flex items-center justify-center border border-white/10 group-hover:bg-white/10 transition-colors">
-                  {svgPath ? (
-                    <svg viewBox="0 0 24 24" className="w-5 h-5 fill-white group-hover:scale-110 transition-transform">
-                      <path d={svgPath} />
-                    </svg>
+                  {linkIcon ? (
+                    <span className="w-5 h-5 text-white group-hover:scale-110 transition-transform">{linkIcon}</span>
                   ) : (
-                    <IconComponent className="w-5 h-5 text-white group-hover:scale-110 transition-transform" strokeWidth={2} />
+                    <LucideIcons.Link className="w-5 h-5 text-white group-hover:scale-110 transition-transform" strokeWidth={2} />
                   )}
                 </div>
                 <div className="flex flex-col text-left">
-                  <span className="text-white text-sm font-medium">{link.name}</span>
-                  <span className="text-xs text-gray-500 truncate max-w-[200px]">{link.href.replace(/^https?:\/\/(www\.)?/, '')}</span>
+                  <span className="text-white text-sm font-medium">{linkName}</span>
+                  <span className="text-xs text-gray-500 truncate max-w-[200px]">{linkUrl?.replace?.(/^https?:\/\/(www\.)?/, '')}</span>
                 </div>
               </a>
             );

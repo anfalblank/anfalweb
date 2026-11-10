@@ -10,9 +10,11 @@
   },
   "dependencies": {
     "@libsql/client": "^0.17.2",
+    "@node-rs/argon2": "^2.0.2",
     "@react-three/drei": "^10.7.7",
     "@react-three/fiber": "^9.5.0",
     "@studio-freight/lenis": "^1.0.42",
+    "bcryptjs": "^3.0.3",
     "better-auth": "^1.5.6",
     "clsx": "^2.1.1",
     "drizzle-orm": "^0.45.2",

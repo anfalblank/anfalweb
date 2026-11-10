@@ -71,7 +71,7 @@ export default async function LaunchPage() {
         {/* Main Website Link (Highlight) */}
         <div className="w-full mb-10 relative group">
           <div className="absolute -inset-1 bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl opacity-40 group-hover:opacity-70 group-hover:blur-md transition duration-500 blur-sm" />
-          <Link href="/" className="relative w-full flex items-center justify-between glass-card rounded-2xl p-5 bg-zinc-900/80 border border-white/20 hover:bg-zinc-800/90 hover:border-white/40 transition-all duration-300">
+          <Link href="/home" className="relative w-full flex items-center justify-between glass-card rounded-2xl p-5 bg-zinc-900/80 border border-white/20 hover:bg-zinc-800/90 hover:border-white/40 transition-all duration-300">
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-400 to-purple-500 text-white flex items-center justify-center shadow-lg">
                 <LucideIcons.Globe size={24} className="stroke-[2]" />
@@ -117,12 +117,6 @@ export default async function LaunchPage() {
           })}
 
         </div>
-      </div>
-
-      <div className="mt-20 text-center z-10 opacity-60">
-        <p className="text-xs text-gray-400">
-          © {new Date().getFullYear()} {name}. Semua hak cipta dilindungi.
-        </p>
       </div>
     </div>
   );

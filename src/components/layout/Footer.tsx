@@ -17,7 +17,7 @@ export const Footer = ({ settings, socialDynamic }: { settings?: any, socialDyna
     : contactPhoneRaw;
   const linksToUse = socialDynamic && socialDynamic.length > 0 ? socialDynamic : defaultSocialLinks;
 
-  if (pathname?.startsWith("/admin") || pathname?.startsWith("/links") || pathname?.startsWith("/launch")) return null;
+  if (pathname?.startsWith("/admin") || pathname?.startsWith("/links") || pathname?.startsWith("/launch") || pathname === "/") return null;
 
   return (
     <footer className="border-t border-white/[0.06] mt-10">
